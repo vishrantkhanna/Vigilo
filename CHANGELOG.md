@@ -6,6 +6,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Security
+
+- Upgraded zod to 4.6.7 and fastify-type-provider-zod to 7, drizzle-orm to 0.45.4, @fastify/static to 11, @fastify/swagger-ui to 6.1.5 and nodemailer to 11.1.0 to clear high severity advisories.
+
+### Fixed
+
+- CI: typecheck builds the shared package first, unit tests run against the shared source, and the Trivy job runs the official image.
+- Swagger UI at /api/docs is reachable without signing in, as documented.
+
 ## [0.1.0] - 2026-12-25
 
 First public release of Vigilo, self-hosted, open source vulnerability management.

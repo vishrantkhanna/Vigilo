@@ -77,6 +77,8 @@ export default fp(async (app) => {
   // Every /api route requires auth unless config.public is set.
   app.addHook('preHandler', async (req) => {
     if (!req.url.startsWith('/api/')) return;
+    // Swagger UI and its assets are public, like /api/openapi.json.
+    if (req.url === '/api/docs' || req.url.startsWith('/api/docs/')) return;
     if (req.routeOptions.config?.public) return;
     if (!req.auth) throw new HttpError(401, 'Authentication required');
   });

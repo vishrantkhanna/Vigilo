@@ -46,7 +46,7 @@ export default async function routes(root: FastifyInstance) {
   });
 
   app.post('/integrations', { preHandler: admin, schema: { tags: ['Integrations'], summary: 'Create a ticketing integration',
-    body: z.object({ type: z.enum(TYPES), name: z.string().min(1).max(100), config: z.record(z.unknown()), tenantId: z.string().uuid().nullish() }) } }, async (req, reply) => {
+    body: z.object({ type: z.enum(TYPES), name: z.string().min(1).max(100), config: z.record(z.string(), z.unknown()), tenantId: z.string().uuid().nullish() }) } }, async (req, reply) => {
     const b = req.body;
     await validate(b.type, b.config);
     let tenantId: string | null = null;
@@ -60,7 +60,7 @@ export default async function routes(root: FastifyInstance) {
   });
 
   app.patch('/integrations/:id', { preHandler: admin, schema: { tags: ['Integrations'], summary: 'Update an integration', params: id,
-    body: z.object({ name: z.string().min(1).max(100).optional(), config: z.record(z.unknown()).optional(), enabled: z.boolean().optional(), rotateInboundSecret: z.boolean().optional() }) } }, async (req) => {
+    body: z.object({ name: z.string().min(1).max(100).optional(), config: z.record(z.string(), z.unknown()).optional(), enabled: z.boolean().optional(), rotateInboundSecret: z.boolean().optional() }) } }, async (req) => {
     const cur = await getIntegration(req, req.params.id);
     const set: Partial<typeof schema.integrations.$inferInsert> = {};
     if (req.body.name !== undefined) set.name = req.body.name;

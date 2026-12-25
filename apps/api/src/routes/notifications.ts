@@ -51,7 +51,7 @@ export default async function routes(root: FastifyInstance) {
   });
 
   app.post('/notification-channels', { preHandler: admin, schema: { tags: ['Notifications'], summary: 'Create a channel',
-    body: z.object({ type: z.enum(TYPES), name: z.string().min(1).max(100), config: z.record(z.unknown()), events, tenantId: z.string().uuid().nullish() }) } }, async (req, reply) => {
+    body: z.object({ type: z.enum(TYPES), name: z.string().min(1).max(100), config: z.record(z.string(), z.unknown()), events, tenantId: z.string().uuid().nullish() }) } }, async (req, reply) => {
     const b = req.body;
     await validate(b.type, b.config);
     let tenantId: string | null = null;
@@ -64,7 +64,7 @@ export default async function routes(root: FastifyInstance) {
   });
 
   app.patch('/notification-channels/:id', { preHandler: admin, schema: { tags: ['Notifications'], summary: 'Update a channel', params: id,
-    body: z.object({ name: z.string().min(1).max(100).optional(), config: z.record(z.unknown()).optional(), events: events.optional(), enabled: z.boolean().optional() }) } }, async (req) => {
+    body: z.object({ name: z.string().min(1).max(100).optional(), config: z.record(z.string(), z.unknown()).optional(), events: events.optional(), enabled: z.boolean().optional() }) } }, async (req) => {
     const cur = await load(req, req.params.id);
     const set: Partial<typeof schema.notificationChannels.$inferInsert> = {};
     if (req.body.name !== undefined) set.name = req.body.name;
