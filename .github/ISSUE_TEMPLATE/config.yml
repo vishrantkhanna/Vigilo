@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/vishrantkhanna/vigilo/security/advisories/new
+    about: Report vulnerabilities privately through GitHub Security Advisories. Do not open a public issue.
+  - name: Questions and discussion
+    url: https://github.com/vishrantkhanna/vigilo/discussions
+    about: Ask how to use or deploy Vigilo.

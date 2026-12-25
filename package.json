@@ -1,0 +1,30 @@
+{
+  "name": "vigilo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Vigilo: self-hosted, open source vulnerability management",
+  "license": "AGPL-3.0-only",
+  "workspaces": ["packages/shared", "packages/cli", "apps/api", "apps/web"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "npm run build -w packages/shared && npm run build -w apps/api && npm run build -w apps/web && npm run build -w packages/cli",
+    "dev:api": "npm run dev -w apps/api",
+    "dev:web": "npm run dev -w apps/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "check:clean-room": "sh scripts/check-clean-room.sh",
+    "check:headers": "sh scripts/check-spdx.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.39.5",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^3.2.7"
+  }
+}

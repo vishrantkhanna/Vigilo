@@ -1,0 +1,60 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Vishrant Khanna and Vigilo contributors */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-bg text-fg font-sans text-base antialiased; margin: 0; }
+  *, *::before, *::after { border-radius: 0; border-color: var(--border); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-hover); text-decoration: underline; }
+  h1 { @apply text-xl font-semibold; }
+  h2 { @apply text-base font-semibold; }
+  input, select, textarea { @apply bg-surface text-fg border border-line-strong px-2 py-1 text-sm; min-height: 30px; }
+  input[type='checkbox'], input[type='radio'] { min-height: 0; accent-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--faint); }
+  table { border-collapse: collapse; }
+}
+
+@layer components {
+  .card { @apply bg-surface border border-line; }
+  .card-title { @apply px-3 py-2 border-b border-line text-sm font-semibold flex items-center justify-between gap-2; }
+  .card-body { @apply p-3; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 px-3 border border-line-strong bg-surface text-fg text-sm font-medium cursor-pointer; min-height: 30px; }
+  .btn:hover { background: var(--subtle); text-decoration: none; color: var(--fg); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-fg); }
+  .btn-danger { color: var(--sev-critical); border-color: var(--sev-critical); }
+  .btn-sm { min-height: 24px; @apply px-2 text-xs; }
+  .btn-icon { @apply px-1.5; min-width: 30px; }
+  .tbl { @apply w-full text-sm; }
+  .tbl th { @apply text-left font-semibold text-xs text-muted px-2 py-1.5 border-b border-line-strong bg-subtle whitespace-nowrap; }
+  .tbl td { @apply px-2 py-1.5 border-b border-line align-middle; }
+  .tbl tbody tr:hover { background: var(--accent-tint); }
+  .tbl tr.selected { background: var(--accent-tint); }
+  .tbl tr.clickable { cursor: pointer; }
+  .label { @apply text-xs font-medium text-muted; }
+  .grid-fluid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: start; }
+  .grid-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .grid-cols-fluid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+  @media (min-width: 1800px) { .span-2 { grid-column: span 2; } }
+  /* Overview: KPI cards on the left, a large world map in the top right. */
+  .overview-top { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  @media (min-width: 1280px) { .overview-top:has(.map-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .overview-top > .grid-fluid { align-content: start; }
+  .map-large { height: 420px; }
+  @media (min-width: 1280px) { .map-card { display: flex; flex-direction: column; } .map-card > :last-child { flex: 1; display: flex; flex-direction: column; } .map-large { flex: 1; min-height: 480px; height: auto; } }
+  .tab { @apply px-3 py-1.5 text-sm font-medium text-muted border-b-2 border-transparent cursor-pointer bg-transparent; }
+  .tab[aria-selected='true'] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tag { @apply inline-block px-1.5 text-xs border border-line-strong text-muted; }
+  .kbd { @apply inline-block px-1 text-xs border border-line-strong text-muted bg-subtle; }
+}

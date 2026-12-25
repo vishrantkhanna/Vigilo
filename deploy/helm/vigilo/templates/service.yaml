@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "vigilo.fullname" . }}
+  labels:
+    {{- include "vigilo.labels" . | nindent 4 }}
+spec:
+  type: {{ .Values.service.type }}
+  ports:
+    - port: {{ .Values.service.port }}
+      targetPort: http
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "vigilo.selectorLabels" . | nindent 4 }}

@@ -1,0 +1,22 @@
+Vigilo {{ .Chart.AppVersion }} is deployed as release "{{ .Release.Name }}".
+
+Check the rollout:
+  kubectl rollout status deployment/{{ include "vigilo.fullname" . }} -n {{ .Release.Namespace }}
+
+{{- if .Values.ingress.enabled }}
+
+Open the application at:
+{{- range .Values.ingress.hosts }}
+  https://{{ .host }}
+{{- end }}
+{{- else }}
+
+Open the application locally with a port forward:
+  kubectl port-forward svc/{{ include "vigilo.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+  then browse to http://localhost:8080
+{{- end }}
+
+Log in as admin@vigilo.example. The password is the ADMIN_PASSWORD value in the Secret
+"{{ include "vigilo.secretName" . }}". The first start creates the admin user only when no users exist.
+
+Keep COOKIE_SECURE set to "true" and serve Vigilo over HTTPS in production.

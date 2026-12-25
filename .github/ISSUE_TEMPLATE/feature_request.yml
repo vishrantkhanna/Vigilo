@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+name: Feature request
+description: Suggest a new capability or an improvement
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please describe the problem before the solution. Contributions must follow the clean-room policy in CONTRIBUTING.md:
+        do not include proprietary material or data from any employer or product.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should Vigilo behave? For API changes, describe the endpoint and its request and response shape.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web app
+        - REST API
+        - Importer
+        - CLI
+        - Scoring
+        - Feeds and jobs
+        - Integrations (tickets, notifications)
+        - Reports and exports
+        - Deployment (Docker, Helm)
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: willing
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to open a pull request for this.
