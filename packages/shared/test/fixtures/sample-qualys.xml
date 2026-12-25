@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCAN value="[CDATA[Example Org 2 Perimeter]]">
+<IP value="192.0.2.40" name="vpn01.example-org-2.example">
+<OS><![CDATA[Linux 5.4]]></OS>
+<VULNS>
+<CAT value="Firewall" port="443" protocol="tcp">
+<VULN number="730000" severity="5" cveid="CVE-2024-3400">
+<TITLE><![CDATA[PAN-OS GlobalProtect Command Injection]]></TITLE>
+<DIAGNOSIS><![CDATA[A command injection vulnerability exists in GlobalProtect.]]></DIAGNOSIS>
+<CVSS3_FINAL>10.0</CVSS3_FINAL>
+<SOLUTION><![CDATA[Upgrade PAN-OS to a hotfix release.]]></SOLUTION>
+<RESULT format="table"><![CDATA[GlobalProtect portal detected]]></RESULT>
+</VULN>
+<VULN number="38628" severity="3">
+<TITLE><![CDATA[TLS 1.0 Enabled]]></TITLE>
+<SOLUTION><![CDATA[Disable TLS 1.0.]]></SOLUTION>
+</VULN>
+</CAT>
+</VULNS>
+<INFOS>
+<CAT value="General" port="" protocol="">
+<INFO number="82023" severity="1"><TITLE><![CDATA[Open TCP Services List]]></TITLE></INFO>
+</CAT>
+</INFOS>
+</IP>
+<IP value="10.20.0.12" name="No registered hostname">
+<VULNS>
+<CAT value="Web server" port="80" protocol="tcp">
+<VULN number="150100" severity="4">
+<TITLE><![CDATA[Apache HTTP Server Path Traversal]]></TITLE>
+<CVE_ID_LIST><CVE_ID><ID>CVE-2021-41773</ID><URL>https://nvd.nist.gov/vuln/detail/CVE-2021-41773</URL></CVE_ID></CVE_ID_LIST>
+<SOLUTION>Upgrade Apache to 2.4.51.</SOLUTION>
+</VULN>
+</CAT>
+</VULNS>
+</IP>
+</SCAN>

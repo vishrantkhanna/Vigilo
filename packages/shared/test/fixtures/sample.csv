@@ -1,0 +1,6 @@
+Host,IP Address,Operating System,Plugin ID,CVE,Title,Risk,CVSS,Port,Protocol,Solution
+web01.example-org-1.example,10.10.1.21,Ubuntu 22.04,156860,CVE-2021-44228,Apache Log4j Remote Code Execution,Critical,10.0,8080,tcp,Upgrade Log4j to 2.17.1
+web01.example-org-1.example,10.10.1.21,Ubuntu 22.04,168099,CVE-2021-41773,Apache HTTP Server Path Traversal,High,7.5,443,tcp,Upgrade Apache to 2.4.51
+db01.example-org-1.example,10.10.2.30,Windows Server 2019,183390,"CVE-2023-4966, CVE-2023-44487",Citrix and HTTP/2 issues,High,9.4,443,tcp,Apply vendor patches
+db01.example-org-1.example,10.10.2.30,Windows Server 2019,71049,,SSH Weak MAC Algorithms,Low,2.6,22,tcp,Disable weak MACs
+app01.example-org-1.example,10.10.3.5,Ubuntu 22.04,,CVE-2022-22965,Spring4Shell,8.9,,8080,tcp,Upgrade Spring

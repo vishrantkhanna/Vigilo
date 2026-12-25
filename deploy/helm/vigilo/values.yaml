@@ -1,0 +1,85 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+# Default values for the VIGILO chart. Production installs should use an existing
+# Secret for DATABASE_URL and ADMIN_PASSWORD (see docs/install.md).
+
+image:
+  # Replace OWNER with the GitHub owner that publishes the image.
+  repository: ghcr.io/vishrantkhanna/vigilo
+  # Empty means the chart's appVersion is used.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+replicaCount: 1
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: vigilo.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  # Example:
+  # tls:
+  #   - secretName: vigilo-tls
+  #     hosts:
+  #       - vigilo.example.com
+  tls: []
+
+# Non-secret environment variables passed to the container.
+# Values must be strings. See the configuration table in README.md.
+env:
+  PUBLIC_URL: "https://vigilo.example.com"
+  COOKIE_SECURE: "true"
+  SEED_SAMPLE_DATA: "false"
+  AI_ENABLED: "false"
+  LOG_LEVEL: "info"
+
+# Inline Secret creation. Use only for tests or throwaway installs.
+# When create is false, existingSecret is used.
+secret:
+  create: false
+  databaseUrl: ""
+  adminPassword: ""
+
+# Secret created outside the chart, for example with:
+#   kubectl create secret generic vigilo-secrets \
+#     --from-literal=DATABASE_URL='postgres://vigilo:...@db.example.internal:5432/vigilo' \
+#     --from-literal=ADMIN_PASSWORD='...'
+existingSecret:
+  name: vigilo-secrets
+  databaseUrlKey: DATABASE_URL
+  adminPasswordKey: ADMIN_PASSWORD
+
+# PostgreSQL 16 is external by default. The chart does not deploy a database,
+# so DATABASE_URL must point at a database you manage.
+postgres:
+  external: true
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 1Gi
+
+podAnnotations: {}
+podSecurityContext: {}
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+nodeSelector: {}
+tolerations: []
+affinity: {}

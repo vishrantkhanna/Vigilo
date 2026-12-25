@@ -1,0 +1,9 @@
+{
+  "name": "@vigilo/cli",
+  "version": "1.0.0",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": { "vigilo": "dist/index.js" },
+  "scripts": { "build": "tsc -p tsconfig.json", "typecheck": "tsc -p tsconfig.json --noEmit" },
+  "dependencies": { "@vigilo/shared": "1.0.0", "commander": "^12.1.0" }
+}

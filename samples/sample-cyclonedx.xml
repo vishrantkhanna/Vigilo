@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bom xmlns="http://cyclonedx.org/schema/bom/1.4" version="1" serialNumber="urn:uuid:3e671687-395b-41f5-a30f-a58921a69b79">
+  <metadata><component type="application"><name>example-portal</name><version>1.0.0</version></component></metadata>
+  <components>
+    <component type="library" bom-ref="pkg:npm/express@4.17.1"><name>express</name><version>4.17.1</version><purl>pkg:npm/express@4.17.1</purl></component>
+    <component type="library" bom-ref="pkg:golang/golang.org/x/net@0.15.0"><name>golang.org/x/net</name><version>0.15.0</version><purl>pkg:golang/golang.org/x/net@0.15.0</purl></component>
+  </components>
+  <vulnerabilities>
+    <vulnerability>
+      <id>CVE-2023-44487</id>
+      <ratings><rating><score>7.5</score><severity>high</severity><method>CVSSv31</method><vector>CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</vector></rating></ratings>
+      <recommendation>Upgrade golang.org/x/net to 0.17.0.</recommendation>
+      <affects><target><ref>pkg:golang/golang.org/x/net@0.15.0</ref></target></affects>
+    </vulnerability>
+  </vulnerabilities>
+</bom>

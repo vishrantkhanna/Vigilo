@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+apiVersion: v2
+name: vigilo
+description: Self-hosted, open source vulnerability management
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+kubeVersion: ">=1.25.0-0"
+home: https://github.com/vishrantkhanna/vigilo
+sources:
+  - https://github.com/vishrantkhanna/vigilo
+keywords:
+  - vulnerability-management
+  - security
+  - scanner
+  - compliance
+annotations:
+  artifacthub.io/license: AGPL-3.0-only
+maintainers:
+  - name: Vishrant Khanna
+    email: vishrant@ambardefence.com

@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+#
+# docker compose up                  -> VIGILO on http://localhost:8080 with fictional sample data
+# docker compose --profile ai up     -> also starts a local Ollama (set AI_ENABLED=true to use it)
+name: vigilo
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: vigilo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vigilo}
+      POSTGRES_DB: vigilo
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vigilo -d vigilo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  vigilo:
+    build: .
+    image: vigilo:local
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${VIGILO_PORT:-8080}:8080"
+    environment:
+      DATABASE_URL: postgres://vigilo:${POSTGRES_PASSWORD:-vigilo}@db:5432/vigilo
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@vigilo.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-vigilo-admin-change-me}
+      SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-true}
+      FEEDS_ENABLED: ${FEEDS_ENABLED:-true}
+      NVD_API_KEY: ${NVD_API_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      AI_ENABLED: ${AI_ENABLED:-false}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+      SMTP_URL: ${SMTP_URL:-}
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  ollama:

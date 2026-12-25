@@ -1,0 +1,47 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
+/* Copyright (C) 2026 Vishrant Khanna and VIGILO contributors */
+/* VIGILO design tokens. Neutral greys, one teal accent, sharp corners. */
+:root {
+  --bg: #f4f5f6;
+  --surface: #ffffff;
+  --subtle: #eceef0;
+  --border: #d9dde1;
+  --border-strong: #b8bec5;
+  --fg: #1a1f24;
+  --muted: #566069;
+  --faint: #8a949d;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-tint: #dcefed;
+  --accent-fg: #ffffff;
+  --sev-critical: #e0242b;
+  --sev-high: #f26b5b;
+  --sev-medium: #f9a23b;
+  --sev-low: #f5d547;
+  --sev-info: #8a949d;
+  --sev-on-low: #1a1f24;
+  --grade-a: #0f766e;
+  --grade-b: #5f9a6a;
+  --grade-c: #f5d547;
+  --grade-d: #f9a23b;
+  --grade-f: #e0242b;
+  --focus: #0f766e;
+  color-scheme: light;
+}
+.dark {
+  --bg: #0f1214;
+  --surface: #171b1e;
+  --subtle: #1f2428;
+  --border: #2c3338;
+  --border-strong: #46505a;
+  --fg: #e8ebed;
+  --muted: #a0aab3;
+  --faint: #6f7a84;
+  --accent: #2aa198;
+  --accent-hover: #46bdb3;
+  --accent-tint: #123532;
+  --accent-fg: #0b1110;
+  --focus: #46bdb3;
+  --grade-a: #2aa198;
+  color-scheme: dark;
+}

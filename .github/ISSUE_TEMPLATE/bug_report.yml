@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+name: Bug Report
+description: Report something that does not work as documented
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Do not include secrets, API keys, passwords or real customer data.
+        Security problems must be reported privately. See SECURITY.md.
+  - type: input
+    id: version
+    attributes:
+      label: VIGILO Version
+      description: The version field of /api/health, or the image tag you deployed.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How Do You Run VIGILO?
+      options:
+        - Docker Compose
+        - Helm Chart (Kubernetes)
+        - From Source (npm)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Web App
+        - REST API
+        - Importer
+        - CLI
+        - Scoring
+        - Feeds And Jobs
+        - Integrations (Tickets, Notifications)
+        - Reports And Exports
+        - Installation Or Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What Happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps To Reproduce
+      placeholder: |
+        1. Import the sample file
+        2. Open the findings list
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs Or Screenshots
+      description: Redact hostnames, IP addresses and credentials. Run with LOG_LEVEL=debug for more detail.
+      render: text
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser, Node.js version, PostgreSQL version.
