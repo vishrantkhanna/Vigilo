@@ -14,6 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - CI: typecheck builds the shared package first, unit tests run against the shared source, and the Trivy job runs the official image.
 - Swagger UI at /api/docs is reachable without signing in, as documented.
+- Docker image: copy workspace-level node_modules, so dependencies npm keeps inside a workspace are present at runtime.
+- CI: GitHub Actions moved to versions that run on Node.js 24.
 
 ## [0.1.0] - 2026-12-25
 
