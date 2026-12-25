@@ -1,12 +1,12 @@
 # Scoring
 
-Vigilo computes two scores. The **Risk Score** ranks one finding. The **Exposure Score** grades an organization. Both are defined in `packages/shared/src/scoring.ts`, and this page describes that code exactly.
+VIGILO computes two scores. The **Risk Score** ranks one finding. The **Exposure Score** grades an organization. Both are defined in `packages/shared/src/scoring.ts`, and this page describes that code exactly.
 
 ## Risk Score
 
 The Risk Score runs from 0 to 100. It is additive, so every point comes from one named factor, and each finding shows its factor breakdown.
 
-| Factor | Max points | What it measures |
+| Factor | Max Points | What It Measures |
 |---|---|---|
 | Severity | 40 | Highest CVSS base score of v4 and v3.1, multiplied by 4 |
 | Threat | 35 | CISA KEV listing, public exploit, and EPSS probability band |
@@ -16,13 +16,13 @@ The Risk Score runs from 0 to 100. It is additive, so every point comes from one
 
 The five maximums add up to 100. The total is rounded to a whole number and capped at 100.
 
-### Severity (0 to 40)
+### Severity (0 To 40)
 
 - If the finding has a CVSS score, the base is the higher of the CVSS v4 and CVSS v3.1 base scores. If only one is present, that one is used.
 - Points are the base multiplied by 4, rounded to one decimal place. A base of 10.0 gives the maximum of 40.
 - If there is no CVSS score, the scanner severity is mapped to a fallback base: critical 9.5, high 7.5, medium 5.0, low 2.5, info 0. That gives 38, 30, 20, 10 or 0 points.
 
-### Threat (0 to 35)
+### Threat (0 To 35)
 
 | Signal | Points |
 |---|---|
@@ -36,9 +36,9 @@ The five maximums add up to 100. The total is rounded to a whole number and capp
 
 The three signals add up, and the total is capped at 35. A finding with KEV and EPSS 0.42 scores 20 + 10 = 30 threat points.
 
-### SSVC Decision (0 to 10)
+### SSVC Decision (0 To 10)
 
-Vigilo applies a simplified SSVC deployer tree. It is inspired by the CISA SSVC method and implemented independently. It picks one decision, and the decision sets the points:
+VIGILO applies a simplified SSVC deployer tree. It is inspired by the CISA SSVC method and implemented independently. It picks one decision, and the decision sets the points:
 
 | Decision | Points |
 |---|---|
@@ -51,26 +51,26 @@ The inputs are:
 
 - **Exploitation.** `active` when the finding is in KEV. `poc` when a public exploit exists or EPSS is 0.1 or higher. Otherwise `none`.
 - **Automatable.** With a CVSS v4 vector: attack vector N, privileges required N, user interaction N, and attack requirements not P. Without v4 but with a v3.1 vector: attack vector N, privileges required N, user interaction N, and attack complexity L. Otherwise no.
-- **Technical impact.** `total` when the confidentiality and integrity impacts are both High (v4 fields VC and VI, or v3.1 fields C and I). Otherwise `partial`. With no vector, `total` when the base score is 9 or higher.
-- **Mission prevalence.** From asset criticality: 4 or 5 is `high`, 3 is `medium`, 1 or 2 is `low`.
+- **Technical Impact.** `total` when the confidentiality and integrity impacts are both High (v4 fields VC and VI, or v3.1 fields C and I). Otherwise `partial`. With no vector, `total` when the base score is 9 or higher.
+- **Mission Prevalence.** From asset criticality: 4 or 5 is `high`, 3 is `medium`, 1 or 2 is `low`.
 
 The decision tree:
 
-| Exploitation | Automatable and total impact | Exactly one of automatable or total impact | Neither |
+| Exploitation | Automatable And Total Impact | Exactly One Of Automatable Or Total Impact | Neither |
 |---|---|---|---|
 | `active` | Act | Act if mission is high, otherwise Attend | Attend |
 | `poc` | Attend if mission is high, otherwise Track* | Track* | Track |
 | `none` | Track* if mission is high, otherwise Track | Track | Track |
 
-### Asset Criticality (0 to 10)
+### Asset Criticality (0 To 10)
 
 Criticality is rounded and clamped to the range 1 to 5. A missing value counts as 3. The points are (criticality minus 1) multiplied by 2.5, so criticality 1 gives 0, 2 gives 2.5, 3 gives 5, 4 gives 7.5 and 5 gives 10.
 
-### Exposure (0 to 5)
+### Exposure (0 To 5)
 
 An internet-facing asset adds 5 points. An internal asset adds 0.
 
-### Risk bands
+### Risk Bands
 
 | Score | Band |
 |---|---|
@@ -80,7 +80,7 @@ An internet-facing asset adds 5 points. An internal asset adds 0.
 | 1 to 39 | Low |
 | 0 | Info |
 
-### Worked example
+### Worked Example
 
 A finding for CVE-2021-44228 (CVSS v3.1 9.8, vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H, in CISA KEV, EPSS 94%) on an internet-facing asset with criticality 4:
 
@@ -119,7 +119,7 @@ The tuning constants live in `EXPOSURE_TUNING` in `scoring.ts`.
 | 60 to 69 | D |
 | 0 to 59 | F |
 
-### Worked example
+### Worked Example
 
 An organization has three open findings with Risk Scores 90, 50 and 20, spread over 2 assets. One open KEV finding is past its due date.
 
@@ -133,7 +133,7 @@ The worked values were checked by running `computeExposure` from `packages/share
 
 Each computed Exposure Score is stored in the exposure history, which the overview dashboard uses for its 90-day trend.
 
-## Other defaults
+## Other Defaults
 
 - SLA targets (days to fix, used for compliance): critical 15, high 30, medium 90, low 180. Tenants can override them with `PUT /sla-targets`.
 - The score weights are in `RISK_WEIGHTS` in `scoring.ts`. Changing them changes the scores of existing findings when they are recomputed, so treat weight changes as a breaking change and note them in the changelog.

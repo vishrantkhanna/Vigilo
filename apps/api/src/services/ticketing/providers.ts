@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { assertPublicUrl } from '../auth/ssrf.js';
 
 export interface TicketInput { title: string; description: string; lines: string[]; }
@@ -35,7 +35,7 @@ export function isClosedStatus(s: string): boolean {
 async function http(url: string, init: RequestInit & { headers: Record<string, string> }): Promise<unknown> {
   await assertPublicUrl(url);
   const res = await fetch(url, { ...init, redirect: 'manual', signal: AbortSignal.timeout(15_000),
-    headers: { accept: 'application/json', 'user-agent': 'Vigilo', ...init.headers } });
+    headers: { accept: 'application/json', 'user-agent': 'VIGILO', ...init.headers } });
   const text = await res.text();
   if (!res.ok) throw new Error(`Remote returned HTTP ${res.status}${text ? ': ' + text.slice(0, 200) : ''}`);
   return text ? JSON.parse(text) : {};

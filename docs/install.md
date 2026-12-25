@@ -1,6 +1,6 @@
 # Installation
 
-Vigilo runs as one container image plus PostgreSQL 16. You can run it with Docker Compose on a single server, or with the Helm chart on Kubernetes.
+VIGILO runs as one container image plus PostgreSQL 16. You can run it with Docker Compose on a single server, or with the Helm chart on Kubernetes.
 
 ## Requirements
 
@@ -31,17 +31,17 @@ For real data, set `SEED_SAMPLE_DATA=false`. Sample data is for evaluation only,
 
 Set environment variables in the compose file, in an `.env` file next to it, or in your shell. The complete list with defaults is in the [configuration table in the README](../README.md#configuration). The settings most installs change are:
 
-| Variable | Set it to |
+| Variable | Set It To |
 |---|---|
 | `ADMIN_PASSWORD` | A long, unique password |
 | `PUBLIC_URL` | The address users type in the browser, for example `https://vigilo.example.com` |
-| `COOKIE_SECURE` | `true` when users reach Vigilo over HTTPS |
+| `COOKIE_SECURE` | `true` when users reach VIGILO over HTTPS |
 | `SEED_SAMPLE_DATA` | `false` |
 | `NVD_API_KEY` | Your NVD key, optional |
 
 ## Upgrading
 
-Vigilo is pre-1.0. Read the [changelog](../CHANGELOG.md) for breaking changes before each upgrade.
+VIGILO is pre-1.0. Read the [changelog](../CHANGELOG.md) for breaking changes before each upgrade.
 
 1. Back up the database (see below).
 2. Get the new version and rebuild or pull the image:
@@ -79,9 +79,9 @@ docker compose exec -T db pg_restore -U vigilo -d vigilo --clean --if-exists < v
 
 Replace the file name with your backup. Stop the API while you restore so that no writes happen during the restore.
 
-## HTTPS and reverse proxy
+## HTTPS And Reverse Proxy
 
-Run Vigilo behind a reverse proxy that terminates TLS. Vigilo itself listens on plain HTTP on port 8080.
+Run VIGILO behind a reverse proxy that terminates TLS. VIGILO itself listens on plain HTTP on port 8080.
 
 Set these values:
 

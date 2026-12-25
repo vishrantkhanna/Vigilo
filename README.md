@@ -1,29 +1,29 @@
 <p align="center">
-  <img src="apps/web/public/logo.svg" width="72" alt="Vigilo logo">
+  <img src="apps/web/public/logo.svg" width="72" alt="VIGILO logo">
 </p>
 
-<h1 align="center">Vigilo</h1>
+<h1 align="center">VIGILO</h1>
 
-<p align="center">Self-hosted, open source vulnerability management. Latin for "I watch".</p>
+<p align="center"><strong>Self-Hosted, Open Source Vulnerability Management</strong><br>Explainable Risk Scoring, Fix Groups And Multi-Tenant Reporting. Latin for "I watch".</p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue.svg"></a>
+  <a href="https://github.com/vishrantkhanna/vigilo/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/vishrantkhanna/vigilo?color=0F766E&label=Release"></a>
+  <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/License-AGPL--3.0-0F766E.svg"></a>
   <a href="https://github.com/vishrantkhanna/vigilo/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/vishrantkhanna/vigilo/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/vishrantkhanna/vigilo/actions/workflows/security.yml"><img alt="Security" src="https://github.com/vishrantkhanna/vigilo/actions/workflows/security.yml/badge.svg"></a>
 </p>
 
 > **Sample Data:** the quick start seeds fictional sample data (organizations named "Example Org 1" and so on, on `*.example` domains) so you can explore the product. Set `SEED_SAMPLE_DATA=false` and use your own scan files for real work.
 
 ## Screenshots
 
-Screenshots are added with the first release. The placeholders below point to the files they will use.
-
 | Overview | Findings |
 |---|---|
-| ![Overview dashboard](docs/screenshots/overview.png) | ![Findings list](docs/screenshots/findings.png) |
-| **Finding detail** | **Fix groups** |
-| ![Finding detail](docs/screenshots/finding-detail.png) | ![Fix groups](docs/screenshots/fix-groups.png) |
+| ![Overview Dashboard](docs/screenshots/overview.png) | ![Findings List](docs/screenshots/findings.png) |
+| **Finding Detail** | **Fix Groups** |
+| ![Finding Detail](docs/screenshots/finding-detail.png) | ![Fix Groups](docs/screenshots/fix-groups.png) |
 
-## Quick start
+## Quick Start
 
 You need Docker with the Compose plugin.
 
@@ -34,7 +34,7 @@ docker compose up
 
 Open http://localhost:8080 and log in as `admin@vigilo.example`. The password is the value of `ADMIN_PASSWORD`. The default in `docker-compose.yml` is `vigilo-admin-change-me`, so change it before you expose the instance to anyone else.
 
-### Try it
+### Try It
 
 The first start seeds fictional sample data (Example Org 1 to 3, about 300 assets, real public CVEs). Sample data is clearly labelled and exists only for evaluation. Extra sample logins, all with the password `vigilo-demo`:
 
@@ -58,21 +58,21 @@ To start without sample data, set `SEED_SAMPLE_DATA=false` before the first star
 ## Features
 
 - **Imports:** Nessus, Qualys XML, OpenVAS and Greenbone XML, Nuclei JSON, Trivy JSON, Grype JSON, SARIF, CSV with a column mapping, and CycloneDX and SPDX SBOMs matched through OSV. See [docs/importers.md](docs/importers.md).
-- **Deduplication and lifecycle:** findings move through New, Open, Reopened, Fixed and Risk Accepted, and each scan shows a diff against the previous one.
+- **Deduplication And Lifecycle:** findings move through New, Open, Reopened, Fixed and Risk Accepted, and each scan shows a diff against the previous one.
 - **Risk Score:** an additive 0 to 100 score built from severity, threat intelligence (CISA KEV, EPSS, public exploits), an SSVC decision, asset criticality and exposure. Every point is explained per factor. See [docs/scoring.md](docs/scoring.md).
 - **Exposure Score:** a per-organization score graded A to F, with a 90-day trend.
 - **Inventory:** assets, asset groups, business services, sites with a map view, and end-of-support tracking.
 - **Remediation:** fix groups that show which single fix removes the most risk, remediation projects, risk acceptances with approval and expiry, SLA targets, and MTTR, MTTD and SLA compliance metrics.
-- **Multi-tenant (MSP) model:** tenants are enforced on the server side, and MSP users can narrow any view to one tenant.
-- **Threat intelligence feeds:** NVD API 2.0, CVE List V5 deltas, CISA KEV, FIRST EPSS, OSV, GitHub Security Advisories and RSS sources, with schedules and health status. See [docs/feeds.md](docs/feeds.md).
+- **Multi-Tenant (MSP) Model:** tenants are enforced on the server side, and MSP users can narrow any view to one tenant.
+- **Threat Intelligence Feeds:** NVD API 2.0, CVE List V5 deltas, CISA KEV, FIRST EPSS, OSV, GitHub Security Advisories and RSS sources, with schedules and health status. See [docs/feeds.md](docs/feeds.md).
 - **Tickets:** Jira, ServiceNow and GitHub Issues, with inbound status webhooks.
 - **Notifications:** email, Slack, Microsoft Teams and signed webhooks.
 - **Reports:** executive and technical PDF reports.
 - **Access:** roles Admin, Analyst, Viewer and Tenant Viewer, API keys with scopes, optional TOTP MFA, optional OpenID Connect sign-in, and an audit log.
 - **Export:** CSV exports of findings, assets, fix groups and audit entries.
-- **Optional AI assistant:** a local Ollama model with read-only tools, off by default. See [docs/ai.md](docs/ai.md).
+- **Optional AI Assistant:** a local Ollama model with read-only tools, off by default. See [docs/ai.md](docs/ai.md).
 
-## Command line
+## Command Line
 
 The `vigilo` CLI imports scan files into a running server:
 
@@ -124,7 +124,7 @@ The server reads these environment variables. The table lists the defaults from 
 
 More detail is in [docs/install.md](docs/install.md).
 
-## Development setup
+## Development Setup
 
 You need Node.js 22 or later and a local PostgreSQL 16 server.
 
@@ -161,9 +161,9 @@ npm run check:headers
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a pull request.
 
-## Project status
+## Project Status
 
-Vigilo is at version 0.1.0. The API, web app and importers are under active development, so expect breaking changes until 1.0. Progress by phase is tracked in [docs/PROGRESS.md](docs/PROGRESS.md). Design decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+VIGILO is at version 0.1.0. The API, web app and importers are under active development, so expect breaking changes until 1.0. Progress by phase is tracked in [docs/PROGRESS.md](docs/PROGRESS.md). Design decisions are recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Security
 
@@ -171,4 +171,4 @@ Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-Vigilo is free software licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See [LICENSE](LICENSE). Third-party components and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+VIGILO is free software licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See [LICENSE](LICENSE). Third-party components and their licenses are listed in [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 name: CI
 
 on:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, typecheck, build, hygiene
+    name: Lint, Typecheck, Build, Hygiene
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -25,7 +25,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci
       - name: Lint
         run: npm run lint
@@ -33,13 +33,13 @@ jobs:
         run: npm run typecheck
       - name: Build
         run: npm run build
-      - name: Clean-room check
+      - name: Clean-Room Check
         run: sh scripts/check-clean-room.sh
-      - name: SPDX header check
+      - name: SPDX Header Check
         run: sh scripts/check-spdx.sh
 
   test:
-    name: Unit tests
+    name: Unit Tests
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -63,13 +63,13 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci
-      - name: Unit tests
+      - name: Unit Tests
         run: npm test
 
   e2e:
-    name: End-to-end tests
+    name: End-To-End Tests
     runs-on: ubuntu-latest
     needs: [quality, test]
     steps:
@@ -78,25 +78,25 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci
-      - name: Start Vigilo with Docker Compose
+      - name: Start VIGILO With Docker Compose
         run: |
           docker compose up -d --build
           for i in $(seq 1 60); do
             if curl -fsS http://localhost:8080/api/health > /dev/null; then
-              echo "Vigilo is up"
+              echo "VIGILO is up"
               exit 0
             fi
             sleep 2
           done
           docker compose logs
           exit 1
-      - name: Install Playwright browser
+      - name: Install Playwright Browser
         run: npx playwright install --with-deps chromium
-      - name: Run Playwright tests
+      - name: Run Playwright Tests
         run: npx playwright test
-      - name: Upload Playwright report
+      - name: Upload Playwright Report
         if: failure()
         uses: actions/upload-artifact@v5
         with:
@@ -108,7 +108,7 @@ jobs:
         run: docker compose down -v
 
   audit:
-    name: Dependency audit
+    name: Dependency Audit
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -116,7 +116,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install dependencies
+      - name: Install Dependencies
         run: npm ci
-      - name: Audit production dependencies
+      - name: Audit Production Dependencies
         run: npm audit --omit=dev --audit-level=high

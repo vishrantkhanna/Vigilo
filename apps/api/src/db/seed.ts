@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 /**
  * Sample data for demos and development. EVERYTHING created here is fictional ("Example Org 1/2/3",
  * *.example domains, 10.x addresses) except the CVE identifiers, which are real public records (see

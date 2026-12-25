@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
-# Default values for the Vigilo chart. Production installs should use an existing
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+# Default values for the VIGILO chart. Production installs should use an existing
 # Secret for DATABASE_URL and ADMIN_PASSWORD (see docs/install.md).
 
 image:

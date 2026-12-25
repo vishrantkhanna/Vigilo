@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 // Pure parsers: feed payloads in, normalised VulnPatch / NewsEntry out. No network, no database.
 import { XMLParser } from 'fast-xml-parser';
 import type { Severity } from '@vigilo/shared';

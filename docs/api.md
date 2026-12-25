@@ -1,6 +1,6 @@
 # REST API
 
-The Vigilo API is JSON over HTTP. Every route is under `/api/v1`, except the health check and the OpenAPI document. The full, machine-readable description is served by the running server (see [OpenAPI](#openapi)).
+The VIGILO API is JSON over HTTP. Every route is under `/api/v1`, except the health check and the OpenAPI document. The full, machine-readable description is served by the running server (see [OpenAPI](#openapi)).
 
 ## Authentication
 
@@ -8,13 +8,13 @@ There are two ways to authenticate.
 
 **Session cookie (browser).** `POST /api/v1/auth/login` with `{ "email", "password", "totp"? }` sets the `vigilo_session` cookie. The cookie is httpOnly and has `SameSite=lax`. The server stores only a SHA-256 hash of the random session token. Sessions last `SESSION_HOURS` (default 12).
 
-Browser requests that change data (POST, PUT, PATCH and DELETE) must send the header `X-Vigilo-Csrf: 1`. Requests that lack it are rejected.
+Browser requests that change data (POST, PUT, PATCH and DELETE) must send the header `X-VIGILO-Csrf: 1`. Requests that lack it are rejected.
 
-**API key.** Send `Authorization: Bearer vk_...`. Create keys with `POST /api/v1/api-keys`, choosing a name, scopes and an optional `expiresInDays`. The full key is returned once, in the response to that request. Vigilo stores only its SHA-256 hash.
+**API key.** Send `Authorization: Bearer vk_...`. Create keys with `POST /api/v1/api-keys`, choosing a name, scopes and an optional `expiresInDays`. The full key is returned once, in the response to that request. VIGILO stores only its SHA-256 hash.
 
 Login is limited to 10 attempts per minute per IP address. If a user enables TOTP, `POST /api/v1/auth/login` returns `{ "mfaRequired": true }` until a valid `totp` code is sent.
 
-### API keys and scopes
+### API Keys And Scopes
 
 | Scope | Allows |
 |---|---|
@@ -65,7 +65,7 @@ Errors return a JSON body with an `error` string and the HTTP status:
 | 429 | Rate limit exceeded |
 | 500 | Internal error. The details are written to the server log. |
 
-## Rate limits
+## Rate Limits
 
 The default limit is 600 requests per minute for each API key, or for each IP address when no key is sent. Set `RATE_LIMIT_PER_MINUTE` to change it. Login has its own limit of 10 attempts per minute per IP address.
 
@@ -76,7 +76,7 @@ The default limit is 600 requests per minute for each API key, or for each IP ad
 - Severity values are `critical`, `high`, `medium`, `low` and `info`.
 - Finding status values are `new`, `open`, `reopened`, `fixed` and `risk_accepted`.
 
-## Endpoint overview
+## Endpoint Overview
 
 This table summarizes the v1 contract. Query parameters for filtering and sorting are listed in the OpenAPI document.
 
@@ -110,14 +110,14 @@ curl -s -H "Authorization: Bearer $KEY" -H "X-Tenant-Id: $TENANT" \
 Mark a finding as fixed from a browser session:
 
 ```sh
-curl -s -X PATCH -b "vigilo_session=$SESSION" -H "X-Vigilo-Csrf: 1" \
+curl -s -X PATCH -b "vigilo_session=$SESSION" -H "X-VIGILO-Csrf: 1" \
   -H "Content-Type: application/json" -d '{"status":"fixed"}' \
   http://localhost:8080/api/v1/findings/$FINDING_ID
 ```
 
 ## Health
 
-`GET /api/health` returns `{ "status": "ok", "version": "0.1.0" }` when the server can reach the database. Use it for load balancer and Kubernetes probes.
+`GET /api/health` returns `{ "status": "ok", "version": "0.1.1" }` when the server can reach the database. Use it for load balancer and Kubernetes probes.
 
 ## OpenAPI
 

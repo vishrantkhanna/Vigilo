@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { ImportFormat, ImportOptions, ImportResult } from '../types.js';
 import { parseCsv } from './csv.js';
 import { parseGrype } from './grype.js';

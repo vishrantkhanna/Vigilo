@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { and, desc, eq, gte, sql } from 'drizzle-orm';

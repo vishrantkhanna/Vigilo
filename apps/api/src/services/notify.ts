@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { and, eq, isNull, or, sql } from 'drizzle-orm';
 import nodemailer from 'nodemailer';
 import { db, schema } from '../db/index.js';
@@ -34,7 +34,7 @@ async function post(url: string, body: string, headers: Record<string, string> =
   await assertPublicUrl(url);
   const res = await fetch(url, {
     method: 'POST', body, redirect: 'manual',
-    headers: { 'content-type': 'application/json', 'user-agent': 'Vigilo', ...headers },
+    headers: { 'content-type': 'application/json', 'user-agent': 'VIGILO', ...headers },
     signal: AbortSignal.timeout(10_000),
   });
   if (res.status >= 300) throw new Error(`HTTP ${res.status}`);
@@ -48,7 +48,7 @@ export function slackPayload(event: string, payload: Record<string, unknown>) {
     blocks: [
       { type: 'header', text: { type: 'plain_text', text: eventTitle(event) } },
       ...(fields.length ? [{ type: 'section', fields }] : []),
-      { type: 'context', elements: [{ type: 'mrkdwn', text: 'Vigilo' }] },
+      { type: 'context', elements: [{ type: 'mrkdwn', text: 'VIGILO' }] },
     ],
   };
 }
@@ -69,7 +69,7 @@ export async function deliver(ch: Pick<Channel, 'type' | 'config'>, event: strin
     case 'webhook': {
       const body = JSON.stringify({ event, tenantId, at: new Date().toISOString(), payload });
       const headers: Record<string, string> = {};
-      if (typeof cfg.secret === 'string' && cfg.secret) headers['X-Vigilo-Signature'] = signBody(cfg.secret, body);
+      if (typeof cfg.secret === 'string' && cfg.secret) headers['X-VIGILO-Signature'] = signBody(cfg.secret, body);
       await post(String(cfg.url), body, headers);
       break;
     }
@@ -78,7 +78,7 @@ export async function deliver(ch: Pick<Channel, 'type' | 'config'>, event: strin
       const to = Array.isArray(cfg.to) ? (cfg.to as string[]) : [];
       if (!to.length) throw new Error('No recipients');
       const tr = nodemailer.createTransport(config.smtp.url, { connectionTimeout: 10_000, socketTimeout: 10_000 } as never);
-      await tr.sendMail({ from: config.smtp.from, to, subject: `[Vigilo] ${eventTitle(event)}`, text: summarize(event, payload) + '\n\n' + JSON.stringify(payload, null, 2) });
+      await tr.sendMail({ from: config.smtp.from, to, subject: `[VIGILO] ${eventTitle(event)}`, text: summarize(event, payload) + '\n\n' + JSON.stringify(payload, null, 2) });
       break;
     }
     default: throw new Error(`Unknown channel type ${ch.type}`);

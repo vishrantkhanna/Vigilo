@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 export const API_BASE = '/api/v1';
 
 let currentTenant: string | null = null;
@@ -51,7 +51,7 @@ interface Opts {
 export async function api<T>(path: string, opts: Opts = {}): Promise<T> {
   const method = opts.method ?? 'GET';
   const headers: Record<string, string> = {};
-  if (method !== 'GET') headers['X-Vigilo-Csrf'] = '1';
+  if (method !== 'GET') headers['X-VIGILO-Csrf'] = '1';
   if (currentTenant) headers['X-Tenant-Id'] = currentTenant;
   let body: BodyInit | undefined;
   if (opts.form) body = opts.form;

@@ -1,8 +1,8 @@
-# Release checklist
+# Release Checklist
 
 Use this checklist before each release. The v0.1.0 checklist follows the general steps.
 
-## General steps
+## General Steps
 
 - [ ] `main` is green in CI: lint, typecheck, unit tests, build, end-to-end tests, `npm audit`, clean-room check and SPDX header check.
 - [ ] Security workflow and CodeQL have no open high or critical findings.
@@ -19,7 +19,7 @@ Use this checklist before each release. The v0.1.0 checklist follows the general
 - [ ] `LICENSE` is the complete AGPL-3.0-only text.
 - [ ] Tag the release (`v0.1.0`) and publish the GitHub release notes from the changelog section.
 
-## v0.1.0 checklist
+## v0.1.0 Checklist
 
 - [ ] All general steps above are complete.
 - [ ] Imports tested with a sample file for each format: Nessus, Qualys XML, OpenVAS and Greenbone XML, Nuclei JSON, Trivy JSON, Grype JSON, SARIF, CSV with a mapping, CycloneDX SBOM and SPDX SBOM.
@@ -33,11 +33,11 @@ Use this checklist before each release. The v0.1.0 checklist follows the general
 - [ ] AI assistant tested with `AI_ENABLED=true` and the `ai` profile, and confirmed to return 404 when disabled.
 - [ ] Security scan with OWASP ZAP baseline (below) reviewed, and each high or medium alert fixed or recorded as a false positive.
 
-### OWASP ZAP baseline scan
+### OWASP ZAP Baseline Scan
 
 ZAP is an external tool. The maintainer runs it by hand against a running instance. It is not part of CI.
 
-1. Start Vigilo on the release candidate:
+1. Start VIGILO on the release candidate:
 
    ```sh
    docker compose up -d

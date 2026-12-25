@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 
 export interface ToolDef { type: 'function'; function: { name: string; description: string; parameters: Record<string, unknown> } }
@@ -19,7 +19,7 @@ export const TOOLS: ToolDef[] = [
 ];
 
 export const SYSTEM_PROMPT = [
-  'You are the Vigilo assistant for a vulnerability management platform.',
+  'You are the VIGILO assistant for a vulnerability management platform.',
   'Answer only with facts and numbers returned by the tools. Never invent figures, CVE details or asset names.',
   'After each claim, name the tool it came from in brackets, for example [get_overview].',
   'If the tools return no data or an error, say that the data is missing instead of guessing.',

@@ -1,4 +1,4 @@
-# Vigilo Web Design System
+# VIGILO Web Design System
 
 Original design, implemented as CSS variables in `src/styles/tokens.css` and mapped into the Tailwind theme in `tailwind.config.js`.
 
@@ -10,7 +10,7 @@ Original design, implemented as CSS variables in `src/styles/tokens.css` and map
 - Title Case for labels, headings and buttons. Severity is lowercase in data and Title Case in the UI.
 - Inter (400, 500, 600, 700) via `@fontsource/inter`.
 
-## Colour tokens
+## Colour Tokens
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -45,4 +45,4 @@ Semantic tables with `aria-sort`, teal 2px focus outlines, aria labels on icon b
 
 ## Logo
 
-Two polylines form an almond eye, a diamond pupil in teal. Strokes use `currentColor`. Files: `public/logo.svg`, `public/favicon.svg`. Wordmark is "Vigilo" in Inter 600.
+Two polylines form an almond eye, a diamond pupil in teal. Strokes use `currentColor`. Files: `public/logo.svg`, `public/favicon.svg`. Wordmark is "VIGILO" in Inter 600.

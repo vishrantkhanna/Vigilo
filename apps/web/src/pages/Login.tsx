@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -49,7 +49,7 @@ export function LoginPage() {
       <div className="card w-full max-w-sm">
         <div className="flex items-center gap-2 px-4 py-4 border-b border-line">
           <IconLogo size={28} />
-          <span className="text-xl font-semibold tracking-tight">Vigilo</span>
+          <span className="text-xl font-semibold tracking-wider">VIGILO</span>
         </div>
         <form className="card-body flex flex-col gap-3 p-4" onSubmit={(e) => void submit(e)}>
           <h1>Sign In</h1>
@@ -73,7 +73,7 @@ export function LoginPage() {
             <a className="btn" href="/api/v1/auth/oidc/login">Sign In With SSO</a>
           ) : null}
         </form>
-        <div className="px-4 py-2 border-t border-line text-xs text-muted">Vigilo is open source under AGPL-3.0</div>
+        <div className="px-4 py-2 border-t border-line text-xs text-muted">VIGILO is open source under AGPL-3.0</div>
       </div>
     </div>
   );

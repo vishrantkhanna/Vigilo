@@ -1,10 +1,10 @@
-# Threat intelligence feeds
+# Threat Intelligence Feeds
 
-Vigilo keeps its own copy of public vulnerability and threat data, so it can score findings without calling external services for each request. Feeds run as background jobs. Each feed reports its own health.
+VIGILO keeps its own copy of public vulnerability and threat data, so it can score findings without calling external services for each request. Feeds run as background jobs. Each feed reports its own health.
 
 ## Sources
 
-| Feed ID | Source | What Vigilo stores |
+| Feed ID | Source | What VIGILO Stores |
 |---|---|---|
 | `nvd` | NVD API 2.0 | CVE records, CVSS v3.1 and v4 scores and vectors, CWE identifiers, and references |
 | `cvelist` | CVE List V5 deltas | Newly published and changed CVE records between runs |
@@ -20,7 +20,7 @@ Sources that need a key or token are optional. Set `NVD_API_KEY` to get higher N
 
 Each feed has a cron schedule stored in the `feeds` table. Admins change it with `PATCH /api/v1/feeds/:id` and start a run immediately with `POST /api/v1/feeds/:id/run`, which returns `{ "queued": true }`. Use `GET /api/v1/feeds` to see the schedules set on your instance.
 
-Set `FEEDS_ENABLED=false` to stop all scheduled feed runs. Vigilo still works from the data it already holds.
+Set `FEEDS_ENABLED=false` to stop all scheduled feed runs. VIGILO still works from the data it already holds.
 
 ## Health
 
@@ -36,10 +36,10 @@ Each feed row shows:
 
 If a feed shows `error`, check `lastError`, confirm outbound HTTPS access from the server, and run the feed again after the cause is fixed.
 
-## Custom RSS sources
+## Custom RSS Sources
 
-Admins add a news source with `POST /api/v1/feeds/rss` and a `name` and `url`. Vigilo reads the items, extracts CVE identifiers, and shows them under Emerging. Remove a source with `DELETE /api/v1/feeds/:id`. Built-in feeds cannot be removed.
+Admins add a news source with `POST /api/v1/feeds/rss` and a `name` and `url`. VIGILO reads the items, extracts CVE identifiers, and shows them under Emerging. Remove a source with `DELETE /api/v1/feeds/:id`. Built-in feeds cannot be removed.
 
-## Air-gapped installs
+## Air-Gapped Installs
 
-Run with `FEEDS_ENABLED=false` on a server with no outbound access. Vigilo still imports scans, scores findings and shows the data it has. Threat intelligence stays at its last stored values until a feed runs again.
+Run with `FEEDS_ENABLED=false` on a server with no outbound access. VIGILO still imports scans, scores findings and shows the data it has. Threat intelligence stays at its last stored values until a feed runs again.

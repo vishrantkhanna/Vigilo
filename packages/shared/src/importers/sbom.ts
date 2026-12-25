@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { ImportFormat, ImportOptions, ImportResult, ParsedAsset, ParsedFinding, SbomComponent, Severity } from '../types.js';
 import { asArray, dedupe, extractCves, num, parseJson, parseXml, purlEcosystem, str, textSeverity, txt, vulnIdFor, cvssSeverity, parsePurl, type Obj } from './util.js';
 

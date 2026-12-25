@@ -1,5 +1,5 @@
 <!--
-Thank you for contributing to Vigilo. Please read CONTRIBUTING.md.
+Thank you for contributing to VIGILO. Please read CONTRIBUTING.md.
 Do not include secrets, real customer data or proprietary material.
 -->
 
@@ -9,7 +9,7 @@ Do not include secrets, real customer data or proprietary material.
 
 Closes #
 
-## Type of change
+## Type Of Change
 
 - [ ] Bug fix
 - [ ] New feature
@@ -28,10 +28,10 @@ Closes #
 - [ ] Documentation (README, docs/, CHANGELOG.md) is updated where behavior changed.
 - [ ] Any new dependency is MIT, BSD, ISC or Apache-2.0, and it is named below.
 
-## Clean-room note
+## Clean-Room Note
 
 <!-- Describe where any reference material came from. Write "None" if the change is original work. -->
 
-## Screenshots or API examples
+## Screenshots Or API Examples
 
 <!-- For UI changes, add before and after screenshots with fictional sample data only. -->

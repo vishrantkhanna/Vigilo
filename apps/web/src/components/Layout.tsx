@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
@@ -112,7 +112,7 @@ export function Layout() {
       >
         <div className="flex items-center gap-2 px-3 h-12 border-b border-line">
           <IconLogo size={24} />
-          {collapsed ? null : <span className="font-semibold text-lg tracking-tight">Vigilo</span>}
+          {collapsed ? null : <span className="font-semibold text-lg tracking-wider">VIGILO</span>}
         </div>
         <nav className="flex-1 overflow-y-auto py-2">
           <ul className="list-none m-0 p-0">
@@ -134,7 +134,7 @@ export function Layout() {
         </nav>
         {collapsed ? null : (
           <div className="p-3 border-t border-line text-xs text-muted">
-            Vigilo is open source under AGPL-3.0
+            VIGILO is open source under AGPL-3.0
             <div className="text-faint">Version {s.config.version || 'Unknown'}</div>
           </div>
         )}

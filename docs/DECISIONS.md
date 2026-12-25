@@ -4,13 +4,13 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 ## D1. License: AGPL-3.0-only
 
-**Decision.** Vigilo is licensed under the GNU Affero General Public License, version 3 only.
+**Decision.** VIGILO is licensed under the GNU Affero General Public License, version 3 only.
 
 **Why.** A network service should share its changes with its users, including changes made on a hosted copy. AGPL-3.0 requires that for a modified version that users interact with over a network.
 
 **Consequence.** Every source file carries the SPDX header `AGPL-3.0-only`. Dependencies must be compatible with AGPL-3.0, and `THIRD_PARTY.md` lists them.
 
-## D2. Monorepo with npm workspaces
+## D2. Monorepo With npm Workspaces
 
 **Decision.** The web app, API, shared package and CLI live in one repository, managed by npm workspaces.
 
@@ -18,7 +18,7 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Shared code lives in `packages/shared`. Run `npm run build -w packages/shared` after changing it so the other workspaces see the change.
 
-## D3. Fastify, Zod and Drizzle
+## D3. Fastify, Zod And Drizzle
 
 **Decision.** The API uses Fastify for HTTP, Zod for request validation, and Drizzle ORM for database access.
 
@@ -26,15 +26,15 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Schema changes go in `apps/api/src/db/schema.ts`, followed by a generated migration.
 
-## D4. pg-boss over Redis
+## D4. pg-boss Over Redis
 
-**Decision.** Background jobs use pg-boss, which stores queues in PostgreSQL. Vigilo does not use Redis.
+**Decision.** Background jobs use pg-boss, which stores queues in PostgreSQL. VIGILO does not use Redis.
 
-**Why.** Vigilo needs one datastore. That keeps installation, backup and restore to one database. Job volume is modest, so PostgreSQL handles it well.
+**Why.** VIGILO needs one datastore. That keeps installation, backup and restore to one database. Job volume is modest, so PostgreSQL handles it well.
 
 **Consequence.** Backups of the database include queued jobs. Scaling beyond one database node is a future decision.
 
-## D5. Additive, explainable Risk Score
+## D5. Additive, Explainable Risk Score
 
 **Decision.** The Risk Score is the sum of five factors (severity, threat, SSVC decision, asset criticality, exposure), capped at 100. Each factor and its points are stored with the finding.
 
@@ -42,7 +42,7 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Weight changes affect existing scores when they are recalculated. Treat them as breaking changes and document them in the changelog. See [scoring.md](scoring.md).
 
-## D6. Tenancy enforced in the API layer
+## D6. Tenancy Enforced In The API Layer
 
 **Decision.** The API applies the tenant scope through `request.tenantIds()` on every data query. The web app sends `X-Tenant-Id` for convenience only.
 
@@ -50,15 +50,15 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** New routes must use the tenant helper. Tests must confirm that a user cannot read another tenant's records.
 
-## D7. Session cookies plus a custom CSRF header
+## D7. Session Cookies Plus A Custom CSRF Header
 
-**Decision.** Browser sessions use an httpOnly, `SameSite=lax` cookie. Browser requests that change data must send `X-Vigilo-Csrf: 1`.
+**Decision.** Browser sessions use an httpOnly, `SameSite=lax` cookie. Browser requests that change data must send `X-VIGILO-Csrf: 1`.
 
 **Why.** The cookie stays out of reach of page scripts. The custom header cannot be set by a cross-site form, so it blocks cross-site request forgery without tokens stored in the page.
 
 **Consequence.** Clients that use a browser session must send the header. API key clients do not need it.
 
-## D8. bcrypt for passwords
+## D8. Bcrypt For Passwords
 
 **Decision.** Passwords are hashed with bcrypt at cost 12.
 
@@ -66,9 +66,9 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Login is slower by design, so login is rate limited.
 
-## D9. API keys stored as SHA-256
+## D9. API Keys Stored As SHA-256
 
-**Decision.** API keys are shown once. Vigilo stores only their SHA-256 hash.
+**Decision.** API keys are shown once. VIGILO stores only their SHA-256 hash.
 
 **Why.** A stolen database does not reveal usable keys. Keys are random, so a fast hash is adequate.
 
@@ -82,15 +82,15 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Helper scripts such as `scripts/third-party.mjs` and `scripts/check-clean-room.sh` follow this rule. Third-party tools that run in their own containers, such as the ZAP scanner, are outside this rule.
 
-## D11. Clean-room build in an isolated workspace
+## D11. Clean-Room Build In An Isolated Workspace
 
-**Decision.** Vigilo is written from original work. It is built in an isolated workspace that does not read other products' code, names, logos or data. CI checks the codebase for forbidden strings.
+**Decision.** VIGILO is written from original work. It is built in an isolated workspace that does not read other products' code, names, logos or data. CI checks the codebase for forbidden strings.
 
 **Why.** It keeps the project free of third-party proprietary material and makes the license clear for users and contributors.
 
 **Consequence.** Contributors follow the clean-room policy in [CONTRIBUTING.md](../CONTRIBUTING.md). `scripts/check-clean-room.sh` runs in CI.
 
-## D12. Exposure grade weighs only the severe tail
+## D12. Exposure Grade Weighs Only The Severe Tail
 
 **Decision.** The Exposure Score counts only open findings with a Risk Score above 40, as ((score - 40) / 60) squared per asset, decaying with `exp(-pressure / 4)`. Overdue KEV findings are measured against the organisation's own SLA due dates, not the CISA federal due date, and the penalty scales with asset count (at most 15).
 
@@ -98,7 +98,7 @@ Each entry records a decision, the reason for it, and what it means for contribu
 
 **Consequence.** Constants live in `EXPOSURE_TUNING` in `packages/shared/src/scoring.ts`. Changing them changes historical grades on the next snapshot, so treat changes as breaking and note them in the changelog.
 
-## D13. MTTD counts from the later of publication and asset discovery
+## D13. MTTD Counts From The Later Of Publication And Asset Discovery
 
 **Decision.** Mean time to detect is the average of (finding first seen minus the later of CVE publication and asset first seen).
 

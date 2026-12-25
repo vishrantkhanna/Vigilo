@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { parse } from 'csv-parse/sync';
 import type { CsvColumnMapping, ImportOptions, ImportResult, ParsedAsset, ParsedFinding, Severity } from '../types.js';
 import { cvssSeverity, dedupe, extractCves, isIp, num, slug, textSeverity, vulnIdFor } from './util.js';

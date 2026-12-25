@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type {
   AssetContext, Grade, MissionPrevalence, RiskBreakdown, RiskFactor, Severity,
   SsvcDecision, SsvcExploitation, SsvcResult, SsvcTechnicalImpact, VulnIntel,
 } from './types.js';
 
 /**
- * Vigilo Risk Score (0 to 100), additive so every point is explainable.
+ * VIGILO Risk Score (0 to 100), additive so every point is explainable.
  *
  *   Severity     0..40  highest of CVSS v4 / v3.1 base score x 4 (or a severity fallback)
  *   Threat       0..35  KEV 20, public exploit 8 (only when not KEV), EPSS band 0..15

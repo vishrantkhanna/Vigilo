@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 # Fails when a source file lacks an SPDX-License-Identifier in its first 3 lines.
 # Checked types: .ts .tsx .js .mjs .css .sh .yml .yaml (generated and vendored code is skipped).
 # Exit 0 when every file has the header, 1 otherwise.

@@ -1,6 +1,6 @@
 # Architecture
 
-Vigilo is a single deployable application backed by one PostgreSQL 16 database. The API, the web app and the background jobs run from one image. There is no Redis and no separate message broker, because background jobs use pg-boss, which stores its queues in PostgreSQL.
+VIGILO is a single deployable application backed by one PostgreSQL 16 database. The API, the web app and the background jobs run from one image. There is no Redis and no separate message broker, because background jobs use pg-boss, which stores its queues in PostgreSQL.
 
 ## Components
 
@@ -11,7 +11,7 @@ flowchart LR
     C[vigilo CLI]
     A[Scripts and CI using the API]
   end
-  subgraph Image[Vigilo container]
+  subgraph Image[VIGILO container]
     API[Fastify API under /api/v1]
     W[Built web app served at /]
     J[pg-boss workers for feeds and enrichment]
@@ -40,7 +40,7 @@ flowchart LR
 | CLI | `packages/cli` | Commander, `vigilo import <file>` |
 | Database | external or the compose `postgres` service | PostgreSQL 16 |
 
-## Data model
+## Data Model
 
 The schema is in `apps/api/src/db/schema.ts`. The main tables are grouped as follows.
 
@@ -57,7 +57,7 @@ The schema is in `apps/api/src/db/schema.ts`. The main tables are grouped as fol
 
 Every tenant-owned table carries a `tenant_id`. The API applies the tenant scope to every query.
 
-## Background jobs and feeds
+## Background Jobs And Feeds
 
 Jobs run in the API process when `JOBS_ENABLED=true`. They use pg-boss, so queued work survives a restart.
 
@@ -70,17 +70,17 @@ Jobs run in the API process when `JOBS_ENABLED=true`. They use pg-boss, so queue
 
 Feed health is reported as `never`, `ok`, `error` or `running`, with the last run, last success, last error and item count.
 
-## Security model
+## Security Model
 
-- **Tenancy is enforced on the server.** The web app sends `X-Tenant-Id` as a convenience, but the API decides which tenant a request can read. A user without access to a tenant gets a 404 for its records.
+- **Tenancy Is Enforced On The Server.** The web app sends `X-Tenant-Id` as a convenience, but the API decides which tenant a request can read. A user without access to a tenant gets a 404 for its records.
 - **Roles.** Admin, Analyst, Viewer and Tenant Viewer. Each role maps to scopes (read, write, import, admin). The API checks the scope on every route.
 - **Sessions.** Random 32-byte tokens. The cookie is httpOnly, `SameSite=lax`, and marked `Secure` when `COOKIE_SECURE=true`. The server stores only the SHA-256 hash of each token.
-- **CSRF.** Browser requests that change data must send the custom header `X-Vigilo-Csrf: 1`. A cross-site form cannot set that header.
+- **CSRF.** Browser requests that change data must send the custom header `X-VIGILO-Csrf: 1`. A cross-site form cannot set that header.
 - **Passwords.** Hashed with bcrypt at cost 12. Login is rate limited to 10 attempts per minute per IP address.
-- **MFA and SSO.** Optional TOTP for local users, and optional OpenID Connect sign-in with a default role.
-- **API keys.** Shown once, stored as SHA-256 hashes, limited to the owner's role, and revocable.
-- **Audit log.** Changes to findings, users, keys, integrations and settings are recorded with actor, action, target and IP address. Admins can query it with `GET /api/v1/audit`.
-- **Webhooks.** Outbound webhooks are signed with `X-Vigilo-Signature`. Inbound integration webhooks must carry an HMAC SHA-256 signature of the raw body.
+- **MFA And SSO.** Optional TOTP for local users, and optional OpenID Connect sign-in with a default role.
+- **API Keys.** Shown once, stored as SHA-256 hashes, limited to the owner's role, and revocable.
+- **Audit Log.** Changes to findings, users, keys, integrations and settings are recorded with actor, action, target and IP address. Admins can query it with `GET /api/v1/audit`.
+- **Webhooks.** Outbound webhooks are signed with `X-VIGILO-Signature`. Inbound integration webhooks must carry an HMAC SHA-256 signature of the raw body.
 - **Exports.** CSV cells that start with `=`, `+`, `-` or `@` are escaped to block spreadsheet formula injection.
 
 ## Deployment

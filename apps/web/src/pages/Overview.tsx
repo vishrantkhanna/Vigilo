@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { lazy, Suspense, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -123,7 +123,7 @@ export function OverviewPage() {
             </div>
             <div className="flex-1 min-w-0">
               <div className="text-xs text-muted">Last 90 Days</div>
-              <EChart option={sparkOption} height={80} label="Exposure score trend over 90 days" />
+              <EChart option={sparkOption} height={80} label="Exposure Score Trend Over 90 Days" />
             </div>
           </div>
         </Card>
@@ -131,7 +131,7 @@ export function OverviewPage() {
         <Card title="Open Findings By Severity" actions={<Link to="/findings" className="text-xs">View All</Link>}>
           <div className="flex items-center gap-3">
             <div style={{ width: 130 }}>
-              <EChart option={donutOption} height={130} label="Open findings by severity" />
+              <EChart option={donutOption} height={130} label="Open Findings By Severity" />
             </div>
             <ul className="list-none m-0 p-0 flex-1 flex flex-col gap-1">
               {SEVS.map((k) => (
@@ -229,7 +229,7 @@ export function OverviewPage() {
         </Card>
 
         <Card title="Risk Score Distribution">
-          <EChart option={histOption} height={200} label="Distribution of open findings by risk score" />
+          <EChart option={histOption} height={200} label="Distribution Of Open Findings By Risk Score" />
         </Card>
 
         {s.isMsp && d.tenants.length > 1 ? (

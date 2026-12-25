@@ -1,8 +1,8 @@
 # Importers
 
-Vigilo imports scanner and SBOM output files and merges them into one inventory. You can import from the web app, the REST API or the `vigilo` CLI. The formats below are the ones Vigilo 0.1.0 accepts.
+VIGILO imports scanner and SBOM output files and merges them into one inventory. You can import from the web app, the REST API or the `vigilo` CLI. The formats below are the ones VIGILO accepts.
 
-| Format ID | Name | Typical extensions | Produced by |
+| Format ID | Name | Typical Extensions | Produced By |
 |---|---|---|---|
 | `nessus` | Nessus | `.nessus` | Tenable Nessus |
 | `qualys` | Qualys XML | `.xml` | Qualys VMDR and scan reports |
@@ -19,7 +19,7 @@ The list is also available from the API at `GET /api/v1/import-formats`.
 
 ## Importing
 
-**Web app.** Open Imports, choose the file, and optionally set the format and the scope (tenant and asset name). Vigilo detects the format from the file when you leave the format on auto-detect.
+**Web app.** Open Imports, choose the file, and optionally set the format and the scope (tenant and asset name). VIGILO detects the format from the file when you leave the format on auto-detect.
 
 **REST API.** Send a multipart request with the `file` field. Optional fields are `format`, `tenantId`, `assetName` and `csvMapping` (JSON).
 
@@ -37,27 +37,27 @@ vigilo import file.nessus
 
 Run `vigilo --help` for the options.
 
-## Exporting from each tool
+## Exporting From Each Tool
 
-Use the export that includes both findings and host or asset details. Vigilo needs the host to attach each finding to an asset.
+Use the export that includes both findings and host or asset details. VIGILO needs the host to attach each finding to an asset.
 
 - **Nessus.** Open the scan results, choose Export, and select the Nessus (`.nessus`) format.
 - **Qualys.** Export the scan or host-based findings report as XML from the Qualys console.
-- **OpenVAS and Greenbone.** Open the report and export it in the XML format.
+- **OpenVAS And Greenbone.** Open the report and export it in the XML format.
 - **Nuclei.** Run `nuclei -u https://app.example -jsonl -o nuclei.jsonl`. Replace the target with your own scope.
 - **Trivy.** Run `trivy image --format json --output trivy.json registry.example/app:1.0`.
 - **Grype.** Run `grype registry.example/app:1.0 -o json > grype.json`.
 - **SARIF.** Export SARIF 2.1.0 from your scanner or code analysis tool.
-- **CSV.** Export a file with one finding per row. Map its columns to Vigilo fields in the import dialog. The API takes the same mapping as the `csvMapping` field (JSON).
+- **CSV.** Export a file with one finding per row. Map its columns to VIGILO fields in the import dialog. The API takes the same mapping as the `csvMapping` field (JSON).
 - **SBOM.** Generate CycloneDX or SPDX JSON, for example `syft registry.example/app:1.0 -o cyclonedx-json=sbom.cdx.json` or `syft registry.example/app:1.0 -o spdx-json=sbom.spdx.json`.
 
-### SBOM matching
+### SBOM Matching
 
-SBOM files list software components but do not list vulnerabilities. Vigilo sends the component names and versions to OSV (`querybatch`) and turns the matches into findings for the asset. Without network access to OSV, an SBOM import creates the asset and no vulnerability findings, and the import includes a warning.
+SBOM files list software components but do not list vulnerabilities. VIGILO sends the component names and versions to OSV (`querybatch`) and turns the matches into findings for the asset. Without network access to OSV, an SBOM import creates the asset and no vulnerability findings, and the import includes a warning.
 
 ## Deduplication
 
-Vigilo identifies a finding by its asset and what was found on it. The dedup key is a SHA-1 hash of the tenant, asset, vulnerability identifier, port, protocol and component. Importing the same finding again updates the existing record instead of creating a second one.
+VIGILO identifies a finding by its asset and what was found on it. The dedup key is a SHA-1 hash of the tenant, asset, vulnerability identifier, port, protocol and component. Importing the same finding again updates the existing record instead of creating a second one.
 
 The vulnerability identifier is the first CVE in the finding if there is one. Otherwise it is `<scanner>:<plugin or rule id>`, for example `nessus:19506`.
 
@@ -83,7 +83,7 @@ Closing a linked ticket marks its findings as fixed, pending rescan confirmation
 
 Only New, Open and Reopened findings count as open exposure.
 
-## Scan diff
+## Scan Diff
 
 Each import is a scan. Open the scan to see the diff against the scan before it for the same scope:
 

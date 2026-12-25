@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
-name: Feature request
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+name: Feature Request
 description: Suggest a new capability or an improvement
 labels: ["enhancement", "triage"]
 body:
@@ -12,34 +12,34 @@ body:
   - type: textarea
     id: problem
     attributes:
-      label: Problem to solve
+      label: Problem To Solve
       description: What are you trying to do, and what gets in the way today?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Proposed solution
-      description: How should Vigilo behave? For API changes, describe the endpoint and its request and response shape.
+      label: Proposed Solution
+      description: How should VIGILO behave? For API changes, describe the endpoint and its request and response shape.
     validations:
       required: true
   - type: textarea
     id: alternatives
     attributes:
-      label: Alternatives considered
+      label: Alternatives Considered
   - type: dropdown
     id: area
     attributes:
       label: Area
       options:
-        - Web app
+        - Web App
         - REST API
         - Importer
         - CLI
         - Scoring
-        - Feeds and jobs
-        - Integrations (tickets, notifications)
-        - Reports and exports
+        - Feeds And Jobs
+        - Integrations (Tickets, Notifications)
+        - Reports And Exports
         - Deployment (Docker, Helm)
         - Documentation
         - Other

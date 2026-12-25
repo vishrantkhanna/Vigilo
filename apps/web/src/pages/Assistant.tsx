@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { useEffect, useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { api } from '../lib/api.js';
@@ -67,7 +67,7 @@ export function AssistantPage() {
       </div>
       {err ? <div role="alert" className="text-sm mt-2" style={{ color: 'var(--sev-critical)' }}>{err}</div> : null}
       <form className="flex gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-        <input className="flex-1" aria-label="Message" placeholder="Ask a question" value={text} onChange={(e) => setText(e.target.value)} />
+        <input className="flex-1" aria-label="Message" placeholder="Ask A Question" value={text} onChange={(e) => setText(e.target.value)} />
         <button className="btn btn-primary" type="submit" disabled={busy || !text.trim()}>Send</button>
       </form>
     </div>

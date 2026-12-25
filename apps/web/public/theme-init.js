@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 // Applies the saved theme before first paint. Kept as a file so the Content Security Policy needs no 'unsafe-inline'.
 /* global localStorage, window, document */
 (function () {

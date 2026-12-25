@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { Command } from 'commander';
@@ -9,8 +9,8 @@ import { detectFormat, IMPORT_FORMATS, parseImport, type ImportFormat } from '@v
 interface Globals { url?: string; apiKey?: string }
 
 const program = new Command();
-program.name('vigilo').description('Vigilo command line client').version('0.1.0')
-  .option('--url <url>', 'Vigilo server URL (env VIGILO_URL)')
+program.name('vigilo').description('VIGILO command line client').version('0.1.1')
+  .option('--url <url>', 'VIGILO server URL (env VIGILO_URL)')
   .option('--api-key <key>', 'API key (env VIGILO_API_KEY)');
 
 function cfg(): { url: string; key?: string } {

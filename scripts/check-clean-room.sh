@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 # Fails when text that must not appear in the clean-room codebase is found.
 # Prints every match. Exit 0 when clean, 1 when matches were found.
 

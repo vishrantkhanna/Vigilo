@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export function hmacSha256Hex(secret: string, body: string | Buffer): string {
   return createHmac('sha256', secret).update(body).digest('hex');
 }
 
-/** Header value "sha256=<hex>" as sent in X-Vigilo-Signature. */
+/** Header value "sha256=<hex>" as sent in X-VIGILO-Signature. */
 export function signBody(secret: string, body: string | Buffer): string {
   return 'sha256=' + hmacSha256Hex(secret, body);
 }

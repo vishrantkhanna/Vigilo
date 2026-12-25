@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { and, eq, inArray, like, not, sql, gte, isNotNull } from 'drizzle-orm';
 import { config } from '../../config.js';
 import { db, schema } from '../../db/index.js';
@@ -19,12 +19,12 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const DAY = 86_400_000;
 
 export async function fetchJson(url: string, headers: Record<string, string> = {}, timeoutMs = 60_000, init: RequestInit = {}): Promise<unknown> {
-  const res = await fetch(url, { ...init, headers: { 'user-agent': 'Vigilo', accept: 'application/json', ...headers, ...(init.headers as Record<string, string> | undefined) }, signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetch(url, { ...init, headers: { 'user-agent': 'VIGILO', accept: 'application/json', ...headers, ...(init.headers as Record<string, string> | undefined) }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
   return res.json();
 }
 async function fetchText(url: string, timeoutMs = 60_000): Promise<string> {
-  const res = await fetch(url, { headers: { 'user-agent': 'Vigilo', accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' }, signal: AbortSignal.timeout(timeoutMs) });
+  const res = await fetch(url, { headers: { 'user-agent': 'VIGILO', accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*' }, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}`);
   return res.text();
 }

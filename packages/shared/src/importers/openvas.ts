@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { severityFromCvss } from '../scoring.js';
 import type { ImportResult, ParsedAsset, ParsedFinding } from '../types.js';
 import { asArray, attr, dedupe, extractCves, isIp, num, parseXml, txt, vulnIdFor, type Obj } from './util.js';

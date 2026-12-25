@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { describe, expect, it } from 'vitest';
 import { hmacSha256Hex, signBody, signPayload, verifyPayload, verifySignature } from './hmac.js';
 import { assertPublicUrl, isPrivateIp, SsrfError } from './ssrf.js';
@@ -59,6 +59,6 @@ describe('TOTP flow', () => {
     const u = totpUri('a@x.example', 'ABCDEFGH');
     expect(u.startsWith('otpauth://totp/')).toBe(true);
     expect(u).toContain('secret=ABCDEFGH');
-    expect(u).toContain('issuer=Vigilo');
+    expect(u).toContain('issuer=VIGILO');
   });
 });

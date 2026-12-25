@@ -1,18 +1,18 @@
-# AI assistant (optional)
+# AI Assistant (Optional)
 
-Vigilo includes an optional assistant that answers questions about your data in the web app and through the API. It is off by default.
+VIGILO includes an optional assistant that answers questions about your data in the web app and through the API. It is off by default.
 
-## What it does
+## What It Does
 
 - Answers questions in natural language, for example which critical findings on internet-facing assets are overdue.
-- Calls read-only tools that query Vigilo data within the caller's scope and tenant. The assistant cannot change findings, assets or settings.
+- Calls read-only tools that query VIGILO data within the caller's scope and tenant. The assistant cannot change findings, assets or settings.
 - Shows which tools it called and a summary of each result, so you can check its answer.
 
 ## Privacy
 
-The model runs on Ollama, on infrastructure you control. Vigilo sends prompts and tool results to that Ollama server only. Nothing is sent to a hosted model provider.
+The model runs on Ollama, on infrastructure you control. VIGILO sends prompts and tool results to that Ollama server only. Nothing is sent to a hosted model provider.
 
-## Enabling it
+## Enabling It
 
 The assistant needs three things: the setting `AI_ENABLED=true`, a running Ollama service, and a model downloaded to that service.
 

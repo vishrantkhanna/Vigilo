@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 name: Security
 
 on:
@@ -16,11 +16,11 @@ permissions:
 
 jobs:
   trivy:
-    name: Trivy filesystem scan
+    name: Trivy Filesystem Scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Run Trivy on the repository
+      - name: Run Trivy On The Repository
         # Uses the official image directly, so no action version tag can go stale.
         run: |
           docker run --rm -v "$PWD:/src" -w /src aquasec/trivy:latest fs \
@@ -31,13 +31,13 @@ jobs:
             .
 
   gitleaks:
-    name: Secret scan
+    name: Secret Scan
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Run gitleaks
+      - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

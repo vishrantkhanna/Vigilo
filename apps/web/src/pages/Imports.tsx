@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -122,7 +122,7 @@ export function ImportsPage() {
 
           {isCsv ? (
             <Card title="CSV Column Mapping">
-              <p className="text-sm text-muted mb-2">Enter the exact header name from your CSV for each field. Leave a field empty to let Vigilo guess.</p>
+              <p className="text-sm text-muted mb-2">Enter the exact header name from your CSV for each field. Leave a field empty to let VIGILO guess.</p>
               <div className="grid gap-2" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
                 {CSV_FIELDS.map((f) => (
                   <Field key={f.key} label={f.label}>

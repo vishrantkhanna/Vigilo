@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { eq, inArray, sql } from 'drizzle-orm';
@@ -35,7 +35,7 @@ async function startSession(reply: FastifyReply, userId: string) {
 export default async function routes(root: FastifyInstance) {
   const app = root.withTypeProvider<ZodTypeProvider>();
   app.get('/auth/config', { config: { public: true }, schema: { tags: ['Auth'], summary: 'Public login configuration' } }, async () => ({
-    oidcEnabled: oidcEnabled(), aiEnabled: config.ai.enabled, version: '0.1.0',
+    oidcEnabled: oidcEnabled(), aiEnabled: config.ai.enabled, version: '0.1.1',
   }));
 
   app.post('/auth/login', {

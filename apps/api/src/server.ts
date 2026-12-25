@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import Fastify, { type FastifyInstance } from 'fastify';
 import cookie from '@fastify/cookie';
 import cors from '@fastify/cors';
@@ -69,7 +69,7 @@ export async function buildServer(opts: { logger?: boolean } = {}): Promise<Fast
   });
   await app.register(swagger, {
     openapi: {
-      info: { title: 'Vigilo API', version: '0.1.0', description: 'Vigilo vulnerability management REST API', license: { name: 'AGPL-3.0' } },
+      info: { title: 'VIGILO API', version: '0.1.1', description: 'VIGILO vulnerability management REST API', license: { name: 'AGPL-3.0' } },
       components: { securitySchemes: { apiKey: { type: 'http', scheme: 'bearer' } } },
       security: [{ apiKey: [] }],
     },
@@ -89,7 +89,7 @@ export async function buildServer(opts: { logger?: boolean } = {}): Promise<Fast
 
   app.get('/api/health', { config: { public: true }, schema: { hide: true }, logLevel: 'warn' }, async () => {
     await pool.query('select 1');
-    return { status: 'ok', version: '0.1.0' };
+    return { status: 'ok', version: '0.1.1' };
   });
   app.get('/api/openapi.json', { config: { public: true }, schema: { hide: true } }, async () => app.swagger());
 

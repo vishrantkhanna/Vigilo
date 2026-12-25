@@ -1,8 +1,8 @@
 {
   "name": "vigilo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Vigilo: self-hosted, open source vulnerability management",
+  "description": "VIGILO: self-hosted, open source vulnerability management",
   "license": "AGPL-3.0-only",
   "workspaces": [
     "packages/shared",

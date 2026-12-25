@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { and, eq, inArray, or, sql } from 'drizzle-orm';
 import {
   DEFAULT_SLA_DAYS, computeFixKey, dedupKey, type ImportResult, type ParsedAsset, type ParsedFinding, type Severity, type VulnIntel,

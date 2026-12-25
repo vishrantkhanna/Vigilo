@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { FastifyInstance } from 'fastify';
 import type { ZodTypeProvider } from 'fastify-type-provider-zod';
 import { and, eq, isNull, or } from 'drizzle-orm';
@@ -92,7 +92,7 @@ export default async function routes(root: FastifyInstance) {
   app.post('/notification-channels/:id/test', { preHandler: admin, schema: { tags: ['Notifications'], summary: 'Send a test message', params: id } }, async (req) => {
     const cur = await load(req, req.params.id);
     try {
-      await deliver(cur, 'test', cur.tenantId, { message: 'This is a test notification from Vigilo', channel: cur.name });
+      await deliver(cur, 'test', cur.tenantId, { message: 'This is a test notification from VIGILO', channel: cur.name });
       await audit(req, 'notification_channel.test', { type: 'notification_channel', id: cur.id, tenantId: cur.tenantId, details: { ok: true } });
       return { ok: true, message: 'Test notification sent' };
     } catch (e) {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { describe, expect, it } from 'vitest';
 import { autoCsvMapping, detectFormat, parseImport } from './index.js';
 import { readFileSync } from 'node:fs';

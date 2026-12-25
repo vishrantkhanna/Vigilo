@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-only
-# Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
-name: Bug report
+# Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
+name: Bug Report
 description: Report something that does not work as documented
 labels: ["bug", "triage"]
 body:
@@ -12,19 +12,19 @@ body:
   - type: input
     id: version
     attributes:
-      label: Vigilo version
+      label: VIGILO Version
       description: The version field of /api/health, or the image tag you deployed.
-      placeholder: 0.1.0
+      placeholder: 0.1.1
     validations:
       required: true
   - type: dropdown
     id: deployment
     attributes:
-      label: How do you run Vigilo?
+      label: How Do You Run VIGILO?
       options:
         - Docker Compose
-        - Helm chart (Kubernetes)
-        - From source (npm)
+        - Helm Chart (Kubernetes)
+        - From Source (npm)
         - Other
     validations:
       required: true
@@ -33,29 +33,29 @@ body:
     attributes:
       label: Area
       options:
-        - Web app
+        - Web App
         - REST API
         - Importer
         - CLI
         - Scoring
-        - Feeds and jobs
-        - Integrations (tickets, notifications)
-        - Reports and exports
-        - Installation or documentation
+        - Feeds And Jobs
+        - Integrations (Tickets, Notifications)
+        - Reports And Exports
+        - Installation Or Documentation
         - Other
     validations:
       required: true
   - type: textarea
     id: what-happened
     attributes:
-      label: What happened?
+      label: What Happened?
       description: Describe the problem and what you expected instead.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
+      label: Steps To Reproduce
       placeholder: |
         1. Import the sample file
         2. Open the findings list
@@ -65,7 +65,7 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Logs or screenshots
+      label: Logs Or Screenshots
       description: Redact hostnames, IP addresses and credentials. Run with LOG_LEVEL=debug for more detail.
       render: text
   - type: textarea

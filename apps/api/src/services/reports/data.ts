@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { sql, type SQL } from 'drizzle-orm';
 import { computeExposure, type Grade, type Severity } from '@vigilo/shared';
 import { db } from '../../db/index.js';

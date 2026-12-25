@@ -1,8 +1,8 @@
 # Progress
 
-Status of the Vigilo build against the ten phases of the build spec. Last updated 25 Dec 2026.
+Status of the VIGILO build against the ten phases of the build spec. Last updated 25 Dec 2026.
 
-| Phase | Name | Main tasks | Done (%) | Status |
+| Phase | Name | Main Tasks | Done (%) | Status |
 |---|---|---|---|---|
 | 0 | Scaffold, CI and licence files | npm workspaces monorepo, TypeScript config, ESLint, LICENSE, README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, THIRD_PARTY, GitHub Actions (CI, security, CodeQL), Dependabot, templates, clean-room and SPDX checks | 100 | Done |
 | 1 | Data model, seed data and core API | Drizzle schema and migrations, Fastify server, OpenAPI, fictional seed (3 orgs, 300 assets, about 4000 findings, 159 real CVEs) | 100 | Done |

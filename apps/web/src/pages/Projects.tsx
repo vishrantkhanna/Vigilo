@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -127,7 +127,7 @@ export function ProjectDetailPage() {
       </PageHeader>
       <div className="grid-fluid mb-3">
         <Card title="Progress">
-          <ProgressBar value={d.progress} label="Project progress" />
+          <ProgressBar value={d.progress} label="Project Progress" />
           <p className="text-sm text-muted mt-2">{d.fixedCount} of {d.findingCount} findings fixed.</p>
           <dl className="m-0 mt-2">
             <KV k="Status">{titleCase(d.status)}</KV>

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import { and, eq, inArray, isNull, or } from 'drizzle-orm';
 import type { FastifyRequest } from 'fastify';
 import { db, schema } from '../../db/index.js';
@@ -18,10 +18,10 @@ export function buildTicketBody(rows: FindingRow[], extra?: string): TicketInput
     const fix = f.fixDescription ?? (f.component && f.fixedVersion ? `Upgrade ${f.component} to ${f.fixedVersion}` : 'See finding for remediation');
     return `${f.assetName ?? f.hostname ?? 'unknown asset'} | ${f.vulnId} | risk ${f.riskScore} | ${f.severity} | fix: ${fix}`;
   });
-  const description = [extra?.trim(), `Vigilo remediation request covering ${rows.length} finding${rows.length === 1 ? '' : 's'}.`, '', 'Findings (asset | vulnerability | risk score | severity | fix):', ...lines.map((l) => `- ${l}`)]
+  const description = [extra?.trim(), `VIGILO remediation request covering ${rows.length} finding${rows.length === 1 ? '' : 's'}.`, '', 'Findings (asset | vulnerability | risk score | severity | fix):', ...lines.map((l) => `- ${l}`)]
     .filter((x) => x !== undefined && x !== null).join('\n');
   const first = rows[0];
-  const title = rows.length === 1 && first ? `Remediate ${first.vulnId} on ${first.assetName ?? first.hostname ?? 'asset'}` : `Vigilo: remediate ${rows.length} findings`;
+  const title = rows.length === 1 && first ? `Remediate ${first.vulnId} on ${first.assetName ?? first.hostname ?? 'asset'}` : `VIGILO: remediate ${rows.length} findings`;
   return { title, description, lines };
 }
 

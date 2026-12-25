@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-only
-// Copyright (C) 2026 Vishrant Khanna and Vigilo contributors
+// Copyright (C) 2026 Vishrant Khanna and VIGILO contributors
 import type { Role } from '@vigilo/shared';
 
 export interface AuthUser { id: string; email: string; name: string; role: Role; tenantId: string | null; }
